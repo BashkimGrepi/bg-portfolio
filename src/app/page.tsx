@@ -1,16 +1,13 @@
-import { Container } from "@/components/layout/Container";
-import { siteConfig } from "@/config/site";
+import { HeroSection } from "@/features/home/components/HeroSection";
+import { FeaturedProjects } from "@/features/home/components/FeaturedProjects";
+import { TechnicalExpertise } from "@/features/home/components/TechnicalExpertise";
 
 export default function Home() {
   return (
-    <section className="flex flex-1 items-center">
-      <Container className="space-y-6 py-section-mobile text-center">
-        <p className="typography-label text-primary">{siteConfig.title}</p>
-
-        <h1 className="typography-hero">{siteConfig.name}</h1>
-
-        <p className="typography-body text-muted">{siteConfig.headline}</p>
-      </Container>
-    </section>
+    <>
+      <HeroSection />
+      <FeaturedProjects />
+      <TechnicalExpertise />
+    </>
   );
 }
