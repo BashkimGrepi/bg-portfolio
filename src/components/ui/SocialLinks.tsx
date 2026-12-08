@@ -2,7 +2,6 @@ import { BoxesLinked, StarCheck, Mail } from "lucide-react";
 
 import { siteConfig } from "@/config/site";
 import { cn } from "@/app/lib/cn";
-import { Star } from "lucide-react";
 
 interface SocialLinksProps {
   className?: string;
