@@ -22,6 +22,7 @@ interface Profile {
     proficiency: string;
   }[];
   interests: string[];
+  professionalFocus: readonly string[];
 }
 
 export const profile = {
@@ -52,12 +53,14 @@ export const profile = {
     { name: "English", proficiency: "Professional" },
     { name: "Albanian", proficiency: "Native" },
   ],
-
+  professionalFocus: ["Backend Engineering", "Full-Stack Development", "AI Engineering"],
   interests: [
     "Backend Architecture",
     "AI Engineering",
     "System Design",
     "Cloud Computing",
-    "Optimization",
+    "Constraint Optimization",
+    "Retrieval-Augmented Generation",
+    "Data Engineering",
   ],
 } as const satisfies Profile;
