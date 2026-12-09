@@ -1,6 +1,5 @@
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
-
 import { Container } from "@/components/layout/Container";
 import { ProjectHero } from "@/features/projects/components/ProjectHero";
 import { ProjectMetadata } from "@/features/projects/components/ProjectMetadata";
@@ -11,7 +10,6 @@ import { ProjectNavigation } from "@/features/projects/components/ProjectNavigat
 import { ProjectGallery } from "@/features/projects/components/ProjectGallery";
 import type { Metadata } from "next";
 import { createProjectMetadata } from "@/lib/content/projectMetadata";
-
 interface ProjectPageProps {
   params: Promise<{
     slug: string;
@@ -29,13 +27,7 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
   const project = getProjectBySlug(slug);
 
   if (!project) {
-    return {
-      title: "Project not found",
-      robots: {
-        index: false,
-        follow: false,
-      },
-    };
+    return notFound();
   }
 
   return createProjectMetadata(project);
