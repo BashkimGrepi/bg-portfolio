@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import type { ProjectCaseStudy as ProjectCaseStudyData } from "../types/project";
 
 import { caseStudySections } from "../data/caseStudySections";
-
+import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import { CaseStudySection } from "./CaseStudySection";
 import { CaseStudyList } from "./CaseStudyList";
 import { ProjectArchitecture } from "./ProjectArchitecture";
@@ -33,9 +33,11 @@ export function ProjectCaseStudy({ caseStudy }: ProjectCaseStudyProps) {
   return (
     <div className="space-y-10 md:space-y-14 lg:space-y-16">
       {caseStudySections.map((section, index) => (
-        <CaseStudySection key={section.id} id={section.id} title={section.label} index={index + 1}>
-          {sectionContent[section.id]}
-        </CaseStudySection>
+        <ScrollReveal key={section.id}>
+          <CaseStudySection id={section.id} title={section.label} index={index}>
+            {sectionContent[section.id]}
+          </CaseStudySection>
+        </ScrollReveal>
       ))}
     </div>
   );

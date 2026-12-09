@@ -6,7 +6,9 @@ import { Footer } from "@/components/layout/Footer";
 import { siteConfig } from "@/config/site";
 import { BackToTop } from "@/components/ui/BackToTop";
 
+
 import "./globals.css";
+import { MotionProvider } from "@/components/motion/MotioinProvider";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -55,7 +57,7 @@ export default function RootLayout({
           tabIndex={-1}
           className="flex min-w-0 flex-1 flex-col pt-24 lg:pt-32"
         >
-          {children}
+          <MotionProvider>{children}</MotionProvider>{" "}
         </main>
 
         <Footer />

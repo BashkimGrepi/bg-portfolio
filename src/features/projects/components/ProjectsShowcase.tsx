@@ -1,5 +1,7 @@
 import type { Project } from "../types/project";
 import { ProjectShowcaseCard } from "./ProjectShowcaseCard";
+import { ScrollReveal } from "@/components/motion/ScrollReveal";
+
 
 interface ProjectShowcaseProps {
   projects: readonly Project[];
@@ -17,9 +19,11 @@ export function ProjectShowcase({ projects }: ProjectShowcaseProps) {
   return (
     <section aria-label="Published projects" className="space-y-12 md:space-y-16 lg:space-y-24">
       {projects.map((project, index) => (
-        <div key={project.slug} className="border-t border-border pt-12 md:pt-16 lg:pt-24">
-          <ProjectShowcaseCard project={project} index={index} />
-        </div>
+        <ScrollReveal key={project.slug}>
+          <div className="border-t border-border pt-10 md:pt-12 lg:pt-16">
+            <ProjectShowcaseCard project={project} index={index} />
+          </div>
+        </ScrollReveal>
       ))}
     </section>
   );

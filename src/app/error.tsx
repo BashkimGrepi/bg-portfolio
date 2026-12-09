@@ -55,7 +55,7 @@ export default function ErrorPage({ error, reset }: ErrorPageProps) {
 
             <div className="flex items-center gap-3" aria-hidden="true">
               <span className="text-primary-light">$</span>
-              <span className="h-4 w-2 bg-primary" />
+              <span aria-hidden="true" className="terminal-cursor" />{" "}
             </div>
           </div>
         </div>

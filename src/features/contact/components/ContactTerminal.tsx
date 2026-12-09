@@ -31,7 +31,7 @@ export function ContactTerminal() {
 
         <div className="flex items-center gap-3 font-mono text-sm" aria-hidden="true">
           <span className="text-primary-light">$</span>
-          <span className="h-4 w-2 bg-primary" />
+          <span aria-hidden="true" className="terminal-cursor" />{" "}
         </div>
       </div>
     </section>

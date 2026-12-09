@@ -81,6 +81,17 @@
   /* Letter spacing */
   --tracking-heading: -0.035em;
   --tracking-label: 0.08em;
+
+  /* Animation durations */
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+  --duration-slow: 400ms;
+  --duration-entrance: 600ms;
+
+  /* Animation easing */
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-enter: cubic-bezier(0, 0, 0.2, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
 }
 
 @theme inline {
@@ -151,4 +162,217 @@
 
 @utility typography-label {
   @apply font-mono text-label font-medium tracking-label uppercase;
+}
+
+
+.spotlight-card {
+  --spotlight-x: 50%;
+  --spotlight-y: 50%;
+  --spotlight-radius: 260px;
+  --spotlight-opacity: 0.12;
+
+  transition:
+    transform var(--duration-normal) var(--ease-standard),
+    box-shadow var(--duration-normal) var(--ease-standard);
+}
+
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  pointer-events: none;
+
+  background: radial-gradient(
+    circle var(--spotlight-radius)
+      at var(--spotlight-x) var(--spotlight-y),
+    rgb(16 185 129 / var(--spotlight-opacity)),
+    transparent 100%
+  );
+
+  opacity: 0;
+
+  transition:
+    opacity var(--duration-normal) var(--ease-standard);
+}
+
+@media (hover: hover) and (pointer: fine)
+  and (prefers-reduced-motion: no-preference) {
+  .spotlight-card:hover {
+    transform: translateY(-4px);
+
+    box-shadow:
+      0 12px 32px rgb(0 0 0 / 0.25),
+      0 0 0 1px rgb(16 185 129 / 0.2);
+  }
+
+  .spotlight-card:hover::before {
+    opacity: 1;
+  }
+}
+
+.spotlight-card:focus-within {
+  box-shadow: 0 0 0 1px var(--color-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spotlight-card,
+  .spotlight-card::before {
+    transition: none;
+  }
+
+  .spotlight-card:hover {
+    transform: none;
+  }
+
+  .spotlight-card::before {
+    display: none;
+  }
+}
+
+
+.spotlight-card img {
+  transition:
+    transform var(--duration-slow) var(--ease-standard);
+}
+
+@media (hover: hover) and (pointer: fine)
+  and (prefers-reduced-motion: no-preference) {
+  .spotlight-card:hover img {
+    transform: scale(1.02);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spotlight-card img {
+    transition: none;
+  }
+}
+
+
+.project-carousel {
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+
+.project-carousel::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .project-carousel {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-carousel {
+    scroll-behavior: auto;
+  }
+}
+
+
+/* Technology cards */
+
+.technology-card {
+  transition:
+    transform var(--duration-normal) var(--ease-standard),
+    border-color var(--duration-normal) var(--ease-standard),
+    background-color var(--duration-normal) var(--ease-standard),
+    box-shadow var(--duration-normal) var(--ease-standard);
+}
+
+.technology-card-icon {
+  transition:
+    transform var(--duration-normal) var(--ease-standard);
+}
+
+.technology-card-label {
+  transition:
+    color var(--duration-normal) var(--ease-standard);
+}
+
+@media (hover: hover) and (pointer: fine)
+  and (prefers-reduced-motion: no-preference) {
+
+  .technology-card:hover {
+    transform: translateY(-3px);
+
+    border-color: rgb(16 185 129 / 0.4);
+
+    background-color: var(--color-surface-elevated);
+
+    box-shadow: 0 6px 20px rgb(16 185 129 / 0.06);
+  }
+
+  .technology-card:hover .technology-card-icon {
+    transform: scale(1.1);
+  }
+
+  .technology-card:hover .technology-card-label {
+    color: var(--color-foreground);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .technology-card,
+  .technology-card-icon,
+  .technology-card-label {
+    transition: none;
+  }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-normal: 0ms;
+    --duration-slow: 0ms;
+    --duration-entrance: 0ms;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+}
+
+
+@keyframes terminal-cursor-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.terminal-cursor {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 0.5rem;
+  height: 1rem;
+  background-color: var(--color-primary);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .terminal-cursor {
+    animation: terminal-cursor-blink 1s step-end 4;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .terminal-cursor {
+    animation: none;
+    opacity: 1;
+  }
 }

@@ -49,8 +49,7 @@ export function InteractiveTerminal({ projects }: InteractiveTerminalProps) {
 
             <div className="flex items-center gap-2">
               <TerminalPrompt />
-
-              <span aria-hidden="true" className="h-4 w-2 shrink-0 bg-primary" />
+              <span aria-hidden="true" className="terminal-cursor" />{" "}
             </div>
           </div>
         </div>

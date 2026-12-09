@@ -4,7 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { TechnologyTag } from "@/components/ui/TechnologyTag";
 import { cn } from "@/app/lib/cn";
-
+import { SpotlightCard } from "@/components/ui/SpotlightCard";
 import { getProjectHref, getProjectLabel } from "@/lib/content/projectPresentation";
 
 import type { Project } from "../types/project";
@@ -23,25 +23,17 @@ export function ProjectShowcaseCard({ project, index }: ProjectShowcaseCardProps
       aria-labelledby={`project-${project.slug}`}
       className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12"
     >
-      <div
-        className={cn(
-          "group relative aspect-video overflow-hidden rounded-xl border border-border bg-surface",
-          isPrimary ? "lg:col-span-8" : "lg:col-span-7",
-          isReversed && "lg:order-2",
-        )}
-      >
-        <Image
-          src={project.coverImage.src}
-          alt={project.coverImage.alt}
-          fill
-          sizes={
-            isPrimary
-              ? "(min-width: 1280px) 760px, (min-width: 1024px) 65vw, 100vw"
-              : "(min-width: 1280px) 660px, (min-width: 1024px) 55vw, 100vw"
-          }
-          className="object-cover object-top"
-        />
-      </div>
+      <SpotlightCard className="min-w-0">
+        <div className="relative aspect-video overflow-hidden rounded-xl border border-border bg-surface">
+          <Image
+            src={project.coverImage.src}
+            alt={project.coverImage.alt}
+            fill
+            sizes="(min-width: 1024px) 60vw, 100vw"
+            className="object-cover object-top"
+          />
+        </div>
+      </SpotlightCard>
 
       <div
         className={cn(
