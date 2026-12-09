@@ -4,12 +4,11 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 
 import { Button } from "@/components/ui/Button";
-
+import type { Project } from "@/features/projects/types/project";
 import { FeaturedProjectCard } from "./FeaturedProjectCard";
-import { FeaturedProject } from "../types/featuredProjects";
 
 interface FeaturedProjectsCarouselProps {
-  projects: readonly FeaturedProject[];
+  projects: readonly Project[];
 }
 
 interface CarouselState {

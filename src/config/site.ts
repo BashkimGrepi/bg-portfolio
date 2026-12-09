@@ -25,8 +25,7 @@ export const siteConfig = {
     "Full-stack developer focused on backend architecture, databases, modern web applications and AI integrations.",
   headline: "Building software. Solving problems.",
   locale: "en",
-  url: "http://localhost:3000",
-
+  url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
   contact: {
     email: "bashkim.grepi@gmail.com",
     githubUrl: "https://github.com/BashkimGrepi",

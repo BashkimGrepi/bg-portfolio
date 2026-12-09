@@ -2,15 +2,17 @@ import { profile } from "@/content/profile";
 import { siteConfig } from "@/config/site";
 import { TextLink } from "@/components/ui/TextLink";
 import { getGroupedTechnologies } from "@/lib/content/technologies";
-
+import { getProjectHref } from "@/lib/content/projectPresentation";
+import type { Project } from "@/features/projects/types/project";
 import { terminalCommands } from "../data/terminalCommands";
 import type { TerminalCommand } from "../types/terminal";
 
 interface TerminalOutputProps {
   command: TerminalCommand;
+  projects: readonly Project[];
 }
 
-export function TerminalOutput({ command }: TerminalOutputProps) {
+export function TerminalOutput({ command, projects }: TerminalOutputProps) {
   switch (command) {
     case "whoami":
       return <WhoamiOutput />;
@@ -19,7 +21,7 @@ export function TerminalOutput({ command }: TerminalOutputProps) {
       return <SkillsOutput />;
 
     case "projects":
-      return <ProjectsOutput />;
+      return <ProjectsOutput projects={projects} />;
 
     case "education":
       return <EducationOutput />;
@@ -67,26 +69,25 @@ function SkillsOutput() {
   );
 }
 
-function ProjectsOutput() {
+function ProjectsOutput({ projects }: { projects: readonly Project[] }) {
+  if (projects.length === 0) {
+    return <p className="text-muted">No projects available.</p>;
+  }
+
   return (
-    <div className="space-y-3">
+    <div className="space-y-4">
       <p className="text-primary-light">Selected projects:</p>
 
-      <ul className="space-y-3">
-        <li>
-          <TextLink href="/projects/yokoris">Yökoris</TextLink>
-          <p className="text-muted">Workforce management platform</p>
-        </li>
+      <ul className="space-y-4">
+        {projects.map((project) => (
+          <li key={project.slug} className="space-y-1">
+            <TextLink href={getProjectHref(project)}>{project.title}</TextLink>
 
-        <li>
-          <TextLink href="/projects/cleanplanner-ai">CleanPlanner AI</TextLink>
-          <p className="text-muted">Intelligent shift planning assistant</p>
-        </li>
-
-        <li>
-          <TextLink href="/projects/saveit">SaveIt</TextLink>
-          <p className="text-muted">OCR-powered receipt management</p>
-        </li>
+            <p className="text-xs leading-relaxed text-muted">
+              {project.technologies.slice(0, 4).join(" · ")}
+            </p>
+          </li>
+        ))}
       </ul>
 
       <TextLink href="/projects">View all projects</TextLink>

@@ -8,8 +8,12 @@ import { TerminalWindow } from "./TerminalWindow";
 import { TerminalPrompt } from "./TerminalPrompt";
 import { TerminalCommands } from "./TerminalCommands";
 import { TerminalOutput } from "./TerminalOutput";
+import type { Project } from "@/features/projects/types/project";
 
-export function InteractiveTerminal() {
+interface InteractiveTerminalProps {
+  projects: readonly Project[];
+}
+export function InteractiveTerminal({ projects }: InteractiveTerminalProps) {
   const [activeCommand, setActiveCommand] = useState<TerminalCommand>(DEFAULT_TERMINAL_COMMAND);
 
   const outputRef = useRef<HTMLDivElement>(null);
@@ -39,7 +43,7 @@ export function InteractiveTerminal() {
               <>
                 <TerminalPrompt command={activeCommand} />
 
-                <TerminalOutput command={activeCommand} />
+                <TerminalOutput command={activeCommand} projects={projects} />
               </>
             )}
 

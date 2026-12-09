@@ -1,12 +1,14 @@
 import { Container } from "@/components/layout/Container";
+import { getFeaturedProjects } from "@/lib/content/projects";
 
 import { HeroIntroduction } from "./HeroIntroduction";
 import { InteractiveTerminal } from "./InteractiveTerminal";
 
 export function HeroSection() {
+  const projects = getFeaturedProjects();
+
   return (
     <section
-      id="hero"
       aria-labelledby="hero-heading"
       className="relative isolate flex min-h-[calc(100svh-6rem)] items-center lg:min-h-[calc(100svh-8rem)]"
     >
@@ -17,7 +19,7 @@ export function HeroSection() {
           </div>
 
           <div className="min-w-0 lg:col-span-5">
-            <InteractiveTerminal />
+            <InteractiveTerminal projects={projects} />
           </div>
         </div>
       </Container>
