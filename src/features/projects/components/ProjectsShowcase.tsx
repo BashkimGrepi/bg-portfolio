@@ -2,7 +2,6 @@ import type { Project } from "../types/project";
 import { ProjectShowcaseCard } from "./ProjectShowcaseCard";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
 
-
 interface ProjectShowcaseProps {
   projects: readonly Project[];
 }

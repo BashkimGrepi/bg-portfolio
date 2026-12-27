@@ -13,7 +13,7 @@ export default function NotFound() {
           <h1 className="typography-page">Lost in the code.</h1>
 
           <p className="typography-body text-muted">
-            The requested page doesn't exist or has been moved.
+            The requested page doesn&apos;t exist or has been moved.{" "}
           </p>
         </header>
 

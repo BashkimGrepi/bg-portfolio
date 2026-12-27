@@ -6,7 +6,6 @@ import { Footer } from "@/components/layout/Footer";
 import { siteConfig } from "@/config/site";
 import { BackToTop } from "@/components/ui/BackToTop";
 
-
 import "./globals.css";
 import { MotionProvider } from "@/components/motion/MotioinProvider";
 

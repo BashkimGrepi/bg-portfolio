@@ -164,7 +164,6 @@
   @apply font-mono text-label font-medium tracking-label uppercase;
 }
 
-
 .spotlight-card {
   --spotlight-x: 50%;
   --spotlight-y: 50%;
@@ -185,20 +184,17 @@
   pointer-events: none;
 
   background: radial-gradient(
-    circle var(--spotlight-radius)
-      at var(--spotlight-x) var(--spotlight-y),
+    circle var(--spotlight-radius) at var(--spotlight-x) var(--spotlight-y),
     rgb(16 185 129 / var(--spotlight-opacity)),
     transparent 100%
   );
 
   opacity: 0;
 
-  transition:
-    opacity var(--duration-normal) var(--ease-standard);
+  transition: opacity var(--duration-normal) var(--ease-standard);
 }
 
-@media (hover: hover) and (pointer: fine)
-  and (prefers-reduced-motion: no-preference) {
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .spotlight-card:hover {
     transform: translateY(-4px);
 
@@ -231,14 +227,11 @@
   }
 }
 
-
 .spotlight-card img {
-  transition:
-    transform var(--duration-slow) var(--ease-standard);
+  transition: transform var(--duration-slow) var(--ease-standard);
 }
 
-@media (hover: hover) and (pointer: fine)
-  and (prefers-reduced-motion: no-preference) {
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .spotlight-card:hover img {
     transform: scale(1.02);
   }
@@ -249,7 +242,6 @@
     transition: none;
   }
 }
-
 
 .project-carousel {
   scrollbar-width: none;
@@ -272,7 +264,6 @@
   }
 }
 
-
 /* Technology cards */
 
 .technology-card {
@@ -284,18 +275,14 @@
 }
 
 .technology-card-icon {
-  transition:
-    transform var(--duration-normal) var(--ease-standard);
+  transition: transform var(--duration-normal) var(--ease-standard);
 }
 
 .technology-card-label {
-  transition:
-    color var(--duration-normal) var(--ease-standard);
+  transition: color var(--duration-normal) var(--ease-standard);
 }
 
-@media (hover: hover) and (pointer: fine)
-  and (prefers-reduced-motion: no-preference) {
-
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .technology-card:hover {
     transform: translateY(-3px);
 
@@ -323,7 +310,6 @@
   }
 }
 
-
 @media (prefers-reduced-motion: reduce) {
   :root {
     --duration-fast: 0ms;
@@ -343,6 +329,57 @@
   }
 }
 
+@keyframes terminal-cursor-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.terminal-cursor {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 0.5rem;
+  height: 1rem;
+  background-color: var(--color-primary);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .terminal-cursor {
+    animation: terminal-cursor-blink 1s step-end 4;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .terminal-cursor {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-normal: 0ms;
+    --duration-slow: 0ms;
+    --duration-entrance: 0ms;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+}
 
 @keyframes terminal-cursor-blink {
   0%,

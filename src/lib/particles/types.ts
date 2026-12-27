@@ -28,7 +28,6 @@ export interface ParticleConfig {
   color: string;
 }
 
-
 export interface PointerState extends Vector2D {
   isActive: boolean;
 }

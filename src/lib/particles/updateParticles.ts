@@ -3,7 +3,6 @@ import { pointerAttractionConfig } from "./config";
 
 import type { CanvasDimensions, Particle, PointerState } from "./types";
 
-
 function wrapParticle(particle: Particle, dimensions: CanvasDimensions): void {
   const { position, radius } = particle;
   const { width, height } = dimensions;

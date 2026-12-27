@@ -11,21 +11,21 @@ export function createPointerState(): PointerState {
 export function registerPointerEvents(
   container: HTMLElement,
   canvas: HTMLCanvasElement,
-    pointer: PointerState,
-  isEnabled: () => boolean
+  pointer: PointerState,
+  isEnabled: () => boolean,
 ): () => void {
- function handlePointerMove(event: PointerEvent) {
-   if (!isEnabled() || event.pointerType !== "mouse") {
-     pointer.isActive = false;
-     return;
-   }
+  function handlePointerMove(event: PointerEvent) {
+    if (!isEnabled() || event.pointerType !== "mouse") {
+      pointer.isActive = false;
+      return;
+    }
 
-   const bounds = canvas.getBoundingClientRect();
+    const bounds = canvas.getBoundingClientRect();
 
-   pointer.x = event.clientX - bounds.left;
-   pointer.y = event.clientY - bounds.top;
-   pointer.isActive = true;
- }
+    pointer.x = event.clientX - bounds.left;
+    pointer.y = event.clientY - bounds.top;
+    pointer.isActive = true;
+  }
   function deactivatePointer() {
     pointer.isActive = false;
   }

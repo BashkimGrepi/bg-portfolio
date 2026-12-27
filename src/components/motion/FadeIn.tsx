@@ -1,7 +1,9 @@
 "use client";
 
+import { useEffect } from "react";
 import type { ReactNode } from "react";
-import { motion, useReducedMotion } from "motion/react";
+
+import { motion, useAnimationControls, useReducedMotion } from "motion/react";
 
 import { motionTransition } from "@/lib/motion/config";
 import { fadeInVariants } from "@/lib/motion/variants";
@@ -13,23 +15,29 @@ interface FadeInProps {
 }
 
 export function FadeIn({ children, className, delay = 0 }: FadeInProps) {
+  const controls = useAnimationControls();
   const shouldReduceMotion = useReducedMotion();
 
+  useEffect(() => {
+    controls.stop();
+
+    if (shouldReduceMotion !== false) {
+      controls.set("visible");
+      return;
+    }
+
+    controls.set("hidden");
+
+    void controls.start("visible", {
+      ...motionTransition.entrance,
+      delay,
+    });
+
+    return () => controls.stop();
+  }, [controls, shouldReduceMotion, delay]);
+
   return (
-    <motion.div
-      initial={shouldReduceMotion === false ? "hidden" : false}
-      animate="visible"
-      variants={fadeInVariants}
-      transition={
-        shouldReduceMotion === false
-          ? {
-              ...motionTransition.entrance,
-              delay,
-            }
-          : motionTransition.reduced
-      }
-      className={className}
-    >
+    <motion.div initial={false} animate={controls} variants={fadeInVariants} className={className}>
       {children}
     </motion.div>
   );

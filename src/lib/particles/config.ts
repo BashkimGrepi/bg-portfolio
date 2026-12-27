@@ -1,6 +1,5 @@
 import type { ParticleConfig, PointerAttractionConfig } from "./types";
 
-
 export const particleConfig: Readonly<ParticleConfig> = {
   minRadius: 0.8,
   maxRadius: 2.2,
@@ -19,19 +18,16 @@ export const particleConfig: Readonly<ParticleConfig> = {
   color: "#10b981",
 };
 
-
 export const particleAnimationConfig = {
   maxDeltaTime: 0.05,
   mobileBreakpoint: 768,
   visibilityThreshold: 0.01,
 } as const;
 
-
 export const pointerAttractionConfig: Readonly<PointerAttractionConfig> = {
   radius: 180,
   strength: 65,
 };
-
 
 export const mobileParticleConfig: Readonly<ParticleConfig> = {
   ...particleConfig,

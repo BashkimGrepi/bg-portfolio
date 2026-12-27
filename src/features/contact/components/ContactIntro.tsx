@@ -7,7 +7,7 @@ export function ContactIntro() {
         <span className="typography-label text-primary-light">~/portfolio/contact</span>
       </div>
 
-      <h1 className="typography-page">Let's connect.</h1>
+      <h1 className="typography-page">Let&apos;s connect.</h1>
 
       <p className="max-w-xl typography-body text-muted">
         Professional opportunities, software development and collaboration.
