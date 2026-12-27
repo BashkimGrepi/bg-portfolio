@@ -30,8 +30,38 @@ export const metadata: Metadata = {
   },
 
   description: siteConfig.description,
+
   authors: [{ name: siteConfig.name }],
   creator: siteConfig.name,
+
+  keywords: [
+    "Bashkim Grepi",
+    "Full-Stack Developer",
+    "Software Developer",
+    "Backend Developer",
+    "AI Engineering",
+    "Software Engineering",
+    "Finland",
+  ],
+
+  robots: {
+    index: true,
+    follow: true,
+  },
+
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    siteName: siteConfig.name,
+    title: `${siteConfig.name} | ${siteConfig.title}`,
+    description: siteConfig.description,
+  },
+
+  twitter: {
+    card: "summary_large_image",
+    title: `${siteConfig.name} | ${siteConfig.title}`,
+    description: siteConfig.description,
+  },
 };
 
 export default function RootLayout({
