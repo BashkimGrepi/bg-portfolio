@@ -1,4 +1,4 @@
-import { ArrowUpRight, ArrowDown, ArrowLeft, Mail } from "lucide-react";
+import { Mail } from "lucide-react";
 
 import { siteConfig } from "@/config/site";
 import { ButtonLink } from "@/components/ui/ButtonLink";
