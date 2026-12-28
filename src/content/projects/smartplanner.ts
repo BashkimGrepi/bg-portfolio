@@ -1,8 +1,8 @@
 import type { Project } from "@/features/projects/types/project";
 
-export const cleanplanner = {
-  slug: "cleanplanner",
-  title: "CleanPlanner - Intelligent Shift Planning",
+export const smartplanner = {
+  slug: "smartplanner",
+  title: "SmartPlanner - Intelligent Shift Planning",
 
   summary:
     "An intelligent workforce planning assistant that uses constraint programming to recommend employee assignments, reduce manual scheduling effort and support operational decision-making.",
@@ -34,7 +34,7 @@ export const cleanplanner = {
 
   coverImage: {
     src: "/images/projects/smartplanner/cover.png",
-    alt: "CleanPlanner AI weekly workforce planning dashboard",
+    alt: "SmartPlanner AI weekly workforce planning dashboard",
     width: 1920,
     height: 1080,
   },
@@ -98,8 +98,8 @@ export const cleanplanner = {
 
     architecture: {
       diagram: {
-        src: "/images/diagrams/cleanplanner-architecture.svg",
-        alt: "CleanPlanner architecture connecting the React frontend, FastAPI services, CP-SAT optimization engine and PostgreSQL database.",
+        src: "/images/diagrams/smartplanner-architecture.svg",
+        alt: "SmartPlanner architecture connecting the React frontend, FastAPI services, CP-SAT optimization engine and PostgreSQL database.",
         width: 1200,
         height: 900,
         caption: "High-level workforce planning and constraint optimization architecture.",
