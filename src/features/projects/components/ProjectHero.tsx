@@ -1,7 +1,6 @@
 import Image from "next/image";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 
-
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { TextLink } from "@/components/ui/TextLink";
 import { getProjectLabel } from "@/lib/content/projectPresentation";

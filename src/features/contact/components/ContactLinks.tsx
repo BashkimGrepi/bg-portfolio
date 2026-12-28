@@ -4,7 +4,7 @@ import { siteConfig } from "@/config/site";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { CopyEmailButton } from "./CopyEmailButton";
 import { ContactRow } from "./ContactRow";
-import { IconBrandGithub, IconBrandLinkedin } from "@tabler/icons-react"
+import { IconBrandGithub, IconBrandLinkedin } from "@tabler/icons-react";
 
 export function ContactLinks() {
   const { email, githubUrl, linkedinUrl } = siteConfig.contact;

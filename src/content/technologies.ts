@@ -134,13 +134,13 @@ export const technologies: readonly Technology[] = [
     id: "ortools",
     name: "OR-Tools",
     category: "ai",
-    icon: "google-or.svg"
+    icon: "google-or.svg",
   },
   {
     id: "cpsat",
     name: "CP-SAT",
     category: "ai",
-    icon: "cp-sat.svg"
+    icon: "cp-sat.svg",
   },
 
   // Cloud & DevOps
