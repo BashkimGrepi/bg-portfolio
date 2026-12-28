@@ -10,6 +10,8 @@ import { ProjectNavigation } from "@/features/projects/components/ProjectNavigat
 import { ProjectGallery } from "@/features/projects/components/ProjectGallery";
 import type { Metadata } from "next";
 import { createProjectMetadata } from "@/lib/content/projectMetadata";
+import { ProjectGalleryGroups } from "@/features/projects/components/ProjectGalleryGroups";
+
 interface ProjectPageProps {
   params: Promise<{
     slug: string;
@@ -41,18 +43,24 @@ async function ProjectPageContent({ params }: ProjectPageProps) {
     notFound();
   }
 
+  const hasGalleryGroups = project.galleryGroups?.some((group) => group.images.length > 0) ?? false;
+
+  const hasScreenshots = project.screenshots.length > 0 || hasGalleryGroups;
+
   return (
     <Container className="space-y-10 py-section-mobile md:space-y-12 md:py-section-tablet lg:space-y-16 lg:py-section-desktop">
       <ProjectHero project={project} />
 
       <ProjectMetadata project={project} />
 
-      <CaseStudyNavigation hasScreenshots={project.screenshots.length > 0} />
-
+      <CaseStudyNavigation hasScreenshots={hasScreenshots} />
       <ProjectCaseStudy caseStudy={project.caseStudy} />
 
-      <ProjectGallery images={project.screenshots} />
-
+      {hasGalleryGroups && project.galleryGroups ? (
+        <ProjectGalleryGroups groups={project.galleryGroups} />
+      ) : (
+        <ProjectGallery images={project.screenshots} />
+      )}
       <ProjectNavigation slug={project.slug} />
     </Container>
   );
