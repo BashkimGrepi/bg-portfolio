@@ -1,17 +1,23 @@
 import Image from "next/image";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 
+
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { TextLink } from "@/components/ui/TextLink";
 import { getProjectLabel } from "@/lib/content/projectPresentation";
 
 import type { Project } from "../types/project";
+import { cn } from "@/app/lib/cn";
 
 interface ProjectHeroProps {
   project: Project;
 }
 
 export function ProjectHero({ project }: ProjectHeroProps) {
+  const { coverImage } = project;
+
+  const isPortrait = coverImage.height > coverImage.width;
+
   return (
     <header className="space-y-8 md:space-y-10">
       <TextLink href="/projects">
@@ -45,15 +51,21 @@ export function ProjectHero({ project }: ProjectHeroProps) {
         )}
       </div>
 
-      <div className="overflow-hidden rounded-xl border border-border bg-surface">
+      <div
+        className={cn(
+          "relative mx-auto w-full overflow-hidden rounded-xl border border-border bg-surface",
+          isPortrait ? "max-w-sm" : "max-w-full",
+        )}
+      >
         <Image
-          src={project.coverImage.src}
-          alt={project.coverImage.alt}
-          width={project.coverImage.width}
-          height={project.coverImage.height}
-          sizes="(min-width: 1280px) 1184px, 100vw"
-          preload
-          className="h-auto w-full"
+          src={coverImage.src}
+          alt={coverImage.alt}
+          width={coverImage.width}
+          height={coverImage.height}
+          sizes={
+            isPortrait ? "(max-width: 640px) 100vw, 384px" : "(max-width: 1280px) 100vw, 1280px"
+          }
+          className="block h-auto w-full object-contain"
         />
       </div>
     </header>

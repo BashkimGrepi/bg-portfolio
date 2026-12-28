@@ -19,6 +19,7 @@
     "test:all": "npm run test && npm run build && npm run test:e2e"
   },
   "dependencies": {
+    "@tabler/icons-react": "^3.62.0",
     "clsx": "^2.1.1",
     "devicon": "^2.18.0",
     "lucide-react": "^1.89.0",

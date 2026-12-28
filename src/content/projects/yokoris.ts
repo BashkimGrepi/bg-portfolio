@@ -37,7 +37,7 @@ export const yokoris = {
 
   screenshots: [
     {
-      src: "/images/projects/yokoris/hours-yokoris.png",
+      src: "/images/projects/yokoris/hours_yokoris.png",
       alt: "Administrative working-hour reporting interface",
       width: 1920,
       height: 1080,
@@ -67,7 +67,7 @@ export const yokoris = {
       caption: "Mobile homepage with quick access to scheduling and assignments.",
     },
     {
-      src: "/images/projects/yokoris/hours-mobile.png",
+      src: "/images/projects/yokoris/hours_mobile.png",
       alt: "Mobile working-hour inspection interface",
       width: 1080,
       height: 1080,

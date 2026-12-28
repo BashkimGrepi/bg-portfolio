@@ -33,8 +33,8 @@ export const saveit = {
   coverImage: {
     src: "/images/projects/saveit/cover.png",
     alt: "SaveIt receipt management dashboard",
-    width: 1920,
-    height: 1080,
+    width: 390,
+    height: 844,
   },
 
   screenshots: [

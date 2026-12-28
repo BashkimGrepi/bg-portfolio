@@ -23,14 +23,20 @@ export function ProjectShowcaseCard({ project, index }: ProjectShowcaseCardProps
       aria-labelledby={`project-${project.slug}`}
       className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12"
     >
-      <SpotlightCard className="min-w-0">
-        <div className="relative aspect-video overflow-hidden rounded-xl border border-border bg-surface">
+      <SpotlightCard
+        className={cn(
+          "w-full min-w-0",
+          index === 0 ? "lg:col-span-8" : "lg:col-span-7",
+          index % 2 !== 0 && "lg:order-2",
+        )}
+      >
+        <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-border bg-surface">
           <Image
             src={project.coverImage.src}
             alt={project.coverImage.alt}
             fill
             sizes="(min-width: 1024px) 60vw, 100vw"
-            className="object-cover object-top"
+            className="object-contain"
           />
         </div>
       </SpotlightCard>
