@@ -1,8 +1,8 @@
-import { BoxesLinked, StarCheck, Mail } from "lucide-react";
+import { Mail } from "lucide-react";
 
 import { siteConfig } from "@/config/site";
 import { cn } from "@/app/lib/cn";
-
+import { IconBrandGithub, IconBrandLinkedin } from "@tabler/icons-react";
 interface SocialLinksProps {
   className?: string;
   showEmail?: boolean;
@@ -15,13 +15,13 @@ export function SocialLinks({ className, showEmail = false }: SocialLinksProps) 
     {
       label: "GitHub",
       href: githubUrl,
-      icon: BoxesLinked,
+      icon: IconBrandGithub,
       external: true,
     },
     {
       label: "LinkedIn",
       href: linkedinUrl,
-      icon: StarCheck,
+      icon: IconBrandLinkedin,
       external: true,
     },
     {

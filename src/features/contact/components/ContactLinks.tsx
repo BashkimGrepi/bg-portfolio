@@ -1,9 +1,10 @@
-import { ArrowUpRight, ArrowDown, ArrowLeft, Mail } from "lucide-react";
+import { Mail } from "lucide-react";
 
 import { siteConfig } from "@/config/site";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { CopyEmailButton } from "./CopyEmailButton";
 import { ContactRow } from "./ContactRow";
+import { IconBrandGithub, IconBrandLinkedin } from "@tabler/icons-react";
 
 export function ContactLinks() {
   const { email, githubUrl, linkedinUrl } = siteConfig.contact;
@@ -16,7 +17,7 @@ export function ContactLinks() {
         </ContactRow>
       )}
       {githubUrl && (
-        <ContactRow icon={ArrowDown} label="GitHub" value="Developer profile">
+        <ContactRow icon={IconBrandGithub} label="GitHub" value="Developer profile">
           <ButtonLink
             href={githubUrl}
             target="_blank"
@@ -24,13 +25,13 @@ export function ContactLinks() {
             size="icon"
             aria-label="Open GitHub profile"
           >
-            <ArrowUpRight size={18} aria-hidden="true" />
+            <IconBrandGithub size={18} aria-hidden="true" />
           </ButtonLink>
         </ContactRow>
       )}
 
       {linkedinUrl && (
-        <ContactRow icon={ArrowLeft} label="LinkedIn" value="Professional profile">
+        <ContactRow icon={IconBrandLinkedin} label="LinkedIn" value="Professional profile">
           <ButtonLink
             href={linkedinUrl}
             target="_blank"
@@ -38,7 +39,7 @@ export function ContactLinks() {
             size="icon"
             aria-label="Open LinkedIn profile"
           >
-            <ArrowUpRight size={18} aria-hidden="true" />
+            <IconBrandLinkedin size={18} aria-hidden="true" />
           </ButtonLink>
         </ContactRow>
       )}

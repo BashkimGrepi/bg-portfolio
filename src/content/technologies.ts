@@ -98,6 +98,7 @@ export const technologies: readonly Technology[] = [
     id: "sql",
     name: "SQL",
     category: "database",
+    icon: "sql.svg",
   },
   {
     id: "prisma",
@@ -122,6 +123,7 @@ export const technologies: readonly Technology[] = [
     id: "llm",
     name: "LLM Integration",
     category: "ai",
+    icon: "llm.svg",
   },
   {
     id: "embeddings",
@@ -132,11 +134,13 @@ export const technologies: readonly Technology[] = [
     id: "ortools",
     name: "OR-Tools",
     category: "ai",
+    icon: "google-or.svg",
   },
   {
     id: "cpsat",
     name: "CP-SAT",
     category: "ai",
+    icon: "cp-sat.svg",
   },
 
   // Cloud & DevOps

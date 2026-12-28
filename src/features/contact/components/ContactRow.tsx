@@ -2,7 +2,10 @@ import type { ReactNode } from "react";
 import type { LucideIcon } from "lucide-react";
 
 interface ContactRowProps {
-  icon: LucideIcon;
+  icon:
+    | LucideIcon
+    | typeof import("@tabler/icons-react").IconBrandGithub
+    | typeof import("@tabler/icons-react").IconBrandLinkedin;
   label: string;
   value: string;
   children?: ReactNode;
