@@ -28,7 +28,7 @@ export const saveit = {
 
   featured: true,
   published: true,
-  displayOrder: 3,
+  displayOrder: 4,
 
   coverImage: {
     src: "/images/projects/saveit/cover.png",
