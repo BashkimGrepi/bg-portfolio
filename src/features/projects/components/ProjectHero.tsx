@@ -65,6 +65,7 @@ export function ProjectHero({ project }: ProjectHeroProps) {
             isPortrait ? "(max-width: 640px) 100vw, 384px" : "(max-width: 1280px) 100vw, 1280px"
           }
           className="block h-auto w-full object-contain"
+          loading="eager"
         />
       </div>
     </header>
