@@ -3,6 +3,8 @@ export type ProjectCategory = "full-stack" | "backend" | "ai-engineering" | "ai-
 export type ProjectType =
   "production" | "technical-demo" | "group-project" | "personal-project" | "learning-project";
 
+export type GalleryLayout = "landscape" | "portrait";
+
 export interface ProjectImage {
   src: string;
   alt: string;
@@ -58,4 +60,22 @@ export interface Project {
   demo?: ProjectLink;
 
   caseStudy: ProjectCaseStudy;
+  galleryGroups?: readonly ProjectGalleryGroup[];
+}
+
+export interface ProjectGalleryGroup {
+  id: string;
+  title: string;
+  description?: string;
+  layout: GalleryLayout;
+  images: readonly ProjectImage[];
+}
+
+export interface ProjectGalleryGroup {
+  id: string;
+  title: string;
+  description?: string;
+  layout: GalleryLayout;
+  images: readonly ProjectImage[];
+  diagram?: ProjectImage;
 }

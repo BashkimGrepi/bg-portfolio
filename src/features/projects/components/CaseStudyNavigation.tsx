@@ -10,7 +10,7 @@ export function CaseStudyNavigation({ hasScreenshots }: CaseStudyNavigationProps
         ...caseStudySections,
         {
           id: "screenshots",
-          label: "Screenshots",
+          label: "Gallery",
         },
       ]
     : caseStudySections;

@@ -1,4 +1,5 @@
 import type { Project, ProjectImage, ProjectLink } from "@/features/projects/types/project";
+import { validateGalleryGroups } from "./validateGalleryGroups";
 
 const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
@@ -158,6 +159,14 @@ export function validateProjects(projects: readonly Project[]): void {
     const projectErrors = validateProject(project);
 
     errors.push(...projectErrors.map((error) => `[${identifier}] ${error}`));
+
+    if (project.galleryGroups) {
+      errors.push(
+        ...validateGalleryGroups(project.galleryGroups).map(
+          (error) => `[${project.slug}] ${error}`,
+        ),
+      );
+    }
   }
 
   if (errors.length > 0) {
